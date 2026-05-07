@@ -7,7 +7,7 @@ SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
-    'Raleway-Variable': require('../assets/fonts/Raleway/Raleway-Medium.ttf'),
+    'Raleway-Medium': require('../assets/fonts/Raleway/Raleway-Medium.ttf'),
   });
 
   useEffect(() => {
