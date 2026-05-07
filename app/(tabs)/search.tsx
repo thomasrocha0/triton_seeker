@@ -1,16 +1,16 @@
-import { useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useState } from 'react'
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native'
 
 // useState is a React hook that lets a component "remember" a value between renders.
 // Here we use it to track what the user has typed and what was last submitted.
 export default function SearchScreen() {
-  const [query, setQuery] = useState('');
-  const [submitted, setSubmitted] = useState('');
+  const [query, setQuery] = useState('')
+  const [submitted, setSubmitted] = useState('')
 
   function handleSubmit() {
     // Trim whitespace so empty/blank submissions are ignored
-    if (query.trim() === '') return;
-    setSubmitted(query.trim());
+    if (query.trim() === '') return
+    setSubmitted(query.trim())
   }
 
   return (
@@ -39,10 +39,7 @@ export default function SearchScreen() {
             It replaces the older TouchableOpacity.
             The style prop accepts a function so you can change appearance when pressed. */}
         <Pressable
-          style={({ pressed }) => [
-            styles.button,
-            pressed && styles.buttonPressed,
-          ]}
+          style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
           onPress={handleSubmit}
         >
           <Text style={styles.buttonText}>Submit</Text>
@@ -51,11 +48,9 @@ export default function SearchScreen() {
 
       {/* Only render the result line if something has been submitted.
           The && operator is the standard React pattern for conditional rendering. */}
-      {submitted !== '' && (
-        <Text style={styles.result}>You searched for: {submitted}</Text>
-      )}
+      {submitted !== '' && <Text style={styles.result}>You searched for: {submitted}</Text>}
     </View>
-  );
+  )
 }
 
 const styles = StyleSheet.create({
@@ -102,4 +97,4 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
   },
-});
+})
